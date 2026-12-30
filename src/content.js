@@ -60,8 +60,8 @@ export const content = {
   /** Music player under the hero cake. Cover = photo 16. */
   song: {
     src: '/audio/song.mp3',
-    title: 'TODO song title',
-    artist: 'TODO artist',
+    title: 'Happy Birthday Sakshi',
+    artist: 'From Aryan',
     cover: photo(16, '', 'Sakshi in a cap and sunglasses'),
   },
 
