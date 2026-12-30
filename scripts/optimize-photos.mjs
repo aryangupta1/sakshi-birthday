@@ -16,6 +16,9 @@
  *       { "03": { "x": 0.5, "y": 0.35, "size": 0.9 } }
  *     x / y  = centre of the square as a fraction of image width / height (0–1)
  *     size   = side of the square as a fraction of the image's shorter edge (0–1, default 1)
+ *     fit    = "blur" → don't crop: fit the whole photo inside the square over a blurred
+ *              copy of itself (for wide shots where cropping would cut people out)
+ *     _source = optional note of the original filename (ignored by the script)
  *   - slots without an entry use sharp's "attention" smart crop.
  *
  * HEIC/HEIF (iPhone) is converted with macOS `sips` when sharp can't decode it.
@@ -122,19 +125,30 @@ async function main() {
     try {
       const { data, info } = await orientedBuffer(file);
       const spec = crops[id];
-      const region = spec ? squareRegion(info.width, info.height, spec) : null;
+      const blurFit = spec?.fit === 'blur';
+      const region = spec && !blurFit ? squareRegion(info.width, info.height, spec) : null;
       for (const { suffix, width, quality } of SIZES) {
+        if (blurFit) {
+          const side = Math.min(width, Math.max(info.width, info.height));
+          const bg = await sharp(data).resize(side, side, { fit: 'cover' }).blur(side / 24).modulate({ brightness: 0.92 }).toBuffer();
+          const fg = await sharp(data).resize(side, side, { fit: 'inside' }).toBuffer();
+          await sharp(bg).composite([{ input: fg, gravity: 'center' }])
+            .webp({ quality, effort: 5, smartSubsample: true })
+            .toFile(path.join(OUT, `${id}${suffix}.webp`));
+          continue;
+        }
         let img = sharp(data);
         img = region
           ? img.extract(region).resize(width, width, { withoutEnlargement: true })
           : img.resize(width, width, { fit: 'cover', position: sharp.strategy.attention, withoutEnlargement: true });
         await img.webp({ quality, effort: 5, smartSubsample: true }).toFile(path.join(OUT, `${id}${suffix}.webp`));
       }
-      const side = region ? region.width : Math.min(info.width, info.height);
+      const side = blurFit ? Math.max(info.width, info.height) : region ? region.width : Math.min(info.width, info.height);
+      const mode = blurFit ? 'blur fit' : region ? 'crops.json' : 'smart crop';
       results.push({
         id,
         status: 'ok',
-        note: `${path.basename(file)} (${info.width}×${info.height}, ${region ? 'crops.json' : 'smart crop'})${side < 1000 ? ' — small crop, may look soft' : ''}`,
+        note: `${path.basename(file)} (${info.width}×${info.height}, ${mode})${side < 700 ? ` — only ${side}px square, may look soft at large sizes` : ''}`,
       });
       found.set(n, data); // reuse the decoded buffer for og.jpg
     } catch (err) {

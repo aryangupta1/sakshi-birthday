@@ -71,8 +71,10 @@ export function init(root, content) {
   });
 
   // layout shifts above us (images loading in earlier sections) → re-measure
-  window.addEventListener('load', () => scroller.refresh(), { once: true });
-  window.addEventListener('card:open', () => setTimeout(() => scroller.refresh(), 400), { once: true });
+  // (anime resolves the observer's target on its next frame — `load` can beat it in prod builds)
+  const refresh = () => { if (scroller.target) scroller.refresh(); };
+  window.addEventListener('load', refresh, { once: true });
+  window.addEventListener('card:open', () => setTimeout(refresh, 400), { once: true });
 
   /* ── greeting gently writes in on enter ── */
   const greet = inner.querySelector('.letter__greeting');

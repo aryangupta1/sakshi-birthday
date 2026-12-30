@@ -260,6 +260,8 @@ export function createPlayer(song = content.song) {
   const sync = ({ playing, missing: isMissing }) => {
     el.classList.toggle('is-playing', playing);
     el.classList.toggle('is-missing', isMissing);
+    // Live site: no song yet → hide the player rather than show a setup hint.
+    if (import.meta.env.PROD) el.hidden = isMissing;
     titleEl.textContent = isMissing ? 'Add song.mp3' : song.title;
     artistEl.textContent = isMissing ? song.src : song.artist;
     playBtn.disabled = isMissing;

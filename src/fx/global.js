@@ -52,6 +52,7 @@ export function init(content) {
     btn.setAttribute('aria-label', playing ? 'Mute music' : 'Play music');
     btn.setAttribute('aria-pressed', String(playing));
     btn.disabled = missing;
+    if (import.meta.env.PROD) btn.hidden = missing; // no song on the live site → no music button
   };
   player.subscribe(sync);
   sync({ playing: player.playing, missing: player.missing });
@@ -62,6 +63,7 @@ export function init(content) {
   });
 
   const show = () => {
+    if (import.meta.env.PROD && player.missing) return; // no song on the live site
     btn.hidden = false;
     if (reducedMotion) return;
     btn.style.opacity = '0';
