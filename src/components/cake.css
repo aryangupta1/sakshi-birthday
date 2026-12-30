@@ -1,0 +1,36 @@
+/* ───────────── Illustrated cake (component) ───────────── */
+.cake {
+  position: relative;
+  width: min(78vw, 380px);
+  margin-inline: auto;
+  aspect-ratio: 400 / 420;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cake--lg { width: min(86vw, 440px); }
+
+.cake__body { position: absolute; inset: 0; will-change: transform; }
+.cake__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.cake__shadow {
+  position: absolute;
+  left: 6%; right: 6%; bottom: -2%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(40 20 30 / 0.45), rgb(40 20 30 / 0));
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cake__candle { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.cake__candle.is-out { cursor: default; }
+.cake__candle:focus-visible .cake__hit { stroke: var(--rose, #91445e); stroke-width: 2; stroke-dasharray: 4 4; rx: 8; }
+
+/* every animated SVG piece transforms around its own box */
+.cake__flame, .cake__glow, .cake__spark, .cake__smoke {
+  transform-box: fill-box;
+  pointer-events: none;
+}
+.cake__flame { transform-origin: 50% 100%; }
+.cake__glow, .cake__spark { transform-origin: 50% 50%; }
+.cake__smoke { transform-origin: 50% 100%; }

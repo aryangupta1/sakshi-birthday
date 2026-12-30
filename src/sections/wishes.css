@@ -1,0 +1,106 @@
+/* ───────────── 02 / Little wishes — flip cards ───────────── */
+.section--wishes,
+.wishes {
+  background: var(--cream);
+}
+
+.wishes__grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(36px, 8vw, 56px);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.wish {
+  --tilt: 0deg;
+  position: relative;
+  width: min(calc(100% - 20px), 420px); /* room for the tilt at phone width */
+  rotate: var(--tilt);
+  perspective: 1400px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wish:focus-visible .wish__face { outline: 3px solid var(--rose); outline-offset: 5px; }
+
+.wish__tilt,
+.wish__inner {
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.wish__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.wish__face--front { position: relative; }
+.wish__face--front .polaroid { rotate: none; box-shadow: var(--shadow-polaroid); }
+.wish__face--front .polaroid__caption { font-size: clamp(1.2rem, 4vw, 1.5rem); }
+
+.wish__face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 12% 10%;
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.45), transparent 45%),
+    var(--pink);
+  color: var(--plum-deep);
+  text-align: center;
+  box-shadow: var(--shadow-polaroid);
+  border: 10px solid var(--paper);
+}
+.wish__mark { font-size: 1.4rem; color: var(--rose); opacity: 0.7; }
+.wish__text {
+  font-size: clamp(1.7rem, 6.4vw, 2.3rem);
+  line-height: 1.12;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.wish__from {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+/* Stickers — burst top-left near the header, ticket bottom-right in the padding */
+.wishes__sticker--burst { top: clamp(10px, 3vw, 48px); left: clamp(8px, 4vw, 56px); }
+.wishes__sticker--ticket { bottom: clamp(14px, 3vw, 40px); right: clamp(10px, 8vw, 120px); }
+
+@media (max-width: 360px) {
+  .wishes__sticker { scale: 0.82; }
+}
+
+@media (min-width: 760px) {
+  .wishes__grid {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(24px, 3.4vw, 56px);
+  }
+  .wish { width: clamp(210px, 28vw, 340px); }
+  .wish:nth-child(2) { margin-top: 28px; }
+  .wish__text { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+  .wish:hover .wish__face--front .polaroid { box-shadow: var(--shadow-lift); }
+  .wishes__sticker--burst { top: 18%; left: max(3%, calc(50% - 640px)); }
+  .wishes__sticker--ticket { bottom: clamp(24px, 5vw, 64px); left: 50%; right: auto; margin-left: -60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish__tilt, .wish__inner { will-change: auto; }
+}

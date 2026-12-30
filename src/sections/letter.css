@@ -1,0 +1,113 @@
+/* ───────────── 03 / A note for you ───────────── */
+.section--letter {
+  background: var(--beige);
+}
+
+.letter__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(14px, 2.4vw, 22px);
+}
+@media (min-width: 900px) {
+  /* column sits left-of-centre, leaving the left margin for stickers */
+  .letter__inner {
+    margin-left: max(170px, calc((100% - 760px) * 0.42));
+    margin-right: auto;
+  }
+}
+
+.letter__greeting {
+  font-size: clamp(2.6rem, 9vw, 4.4rem);
+  line-height: 1;
+  color: var(--rose);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.letter__body {
+  display: grid;
+  gap: 0.9em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 0.95rem + 1.55vw, 2.1rem);
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--plum);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.letter__body p { margin: 0; }
+
+.letter__signoff {
+  font-size: clamp(1.7rem, 4.6vw, 2.4rem);
+  color: var(--plum);
+  margin-top: clamp(10px, 2vw, 20px);
+  line-height: 1;
+}
+
+.letter__signature { margin-top: -4px; }
+.letter__sig-svg {
+  display: block;
+  height: clamp(84px, 16vw, 140px);
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+.letter__sig-text {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: 120px;
+  fill: var(--rose);
+  stroke: var(--rose);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.letter__sig-flourish {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* ── margin decorations ── */
+.letter__stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.letter__stickers .sticker { pointer-events: auto; }
+.letter__sticker--1 { top: clamp(28px, 6vw, 120px); right: 16px; }
+.letter__sticker--2 { bottom: clamp(36px, 7vw, 120px); right: 16px; }
+.letter__sticker--2 span { max-width: 104px; }
+.letter__envelope {
+  position: absolute;
+  display: none;
+  rotate: -12deg;
+  filter: drop-shadow(0 6px 10px rgb(60 30 40 / 0.16));
+}
+.letter__envelope svg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 899px) {
+  /* keep stickers small and out of the text on phones */
+  .letter__stickers .sticker { scale: 0.82; transform-origin: top right; }
+  .letter__sticker--1 { top: 18px; }
+  .letter__sticker--2 { bottom: 18px; }
+}
+
+@media (min-width: 900px) {
+  .letter__sticker--1 { top: 18%; left: clamp(20px, 4vw, 80px); right: auto; }
+  .letter__sticker--2 { bottom: 16%; left: clamp(28px, 5vw, 100px); right: auto; }
+  .letter__envelope {
+    display: block;
+    width: clamp(72px, 7vw, 100px);
+    top: 46%;
+    left: clamp(30px, 6vw, 120px);
+  }
+}

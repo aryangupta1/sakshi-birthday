@@ -1,0 +1,16 @@
+# deps / build
+node_modules/
+dist/
+.vercel/
+
+# OS / editor
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Original photos stay local (large, may contain GPS EXIF).
+# Only the optimised, metadata-stripped copies in public/photos are committed.
+photos-src/*
+!photos-src/README.md
+!photos-src/crops.json

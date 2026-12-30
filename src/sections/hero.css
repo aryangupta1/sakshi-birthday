@@ -1,0 +1,129 @@
+/* ───────────── Hero ───────────── */
+.section--hero {
+  min-height: 100dvh;
+  padding-top: calc(clamp(40px, 7vh, 72px) + env(safe-area-inset-top));
+  padding-bottom: calc(clamp(24px, 4vh, 40px) + env(safe-area-inset-bottom));
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  display: flex;
+  justify-content: center;
+  background:
+    radial-gradient(50% 40% at 50% 52%, rgb(233 198 210 / 0.45), transparent 70%),
+    var(--cream);
+}
+#hero:focus { outline: none; }
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--maxw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__head { display: grid; gap: 10px; justify-items: center; position: relative; z-index: 4; }
+.hero__title {
+  font-size: clamp(2.5rem, 8.4vw, 4.8rem);
+  max-width: 14ch;
+  cursor: default;
+}
+@media (min-width: 900px) { .hero__title { max-width: none; } }
+.hero__word { white-space: nowrap; }
+.hero__word--name { color: var(--rose); }
+.hero__char { will-change: transform; transform-origin: 50% 80%; }
+.hero__subtitle { font-size: clamp(1.4rem, 4.2vw, 1.95rem); color: var(--rose); line-height: 1.15; }
+
+/* ── stage ── */
+.hero__stage {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  height: clamp(290px, 34vw, 420px);
+  margin-block: clamp(16px, 3vh, 28px) clamp(12px, 2.5vh, 24px);
+  display: grid;
+  place-items: center;
+}
+.hero__cake {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  width: clamp(190px, 28vw, 300px);
+}
+.hero__cake > * { max-width: 100%; }
+
+.hero__pol {
+  position: absolute;
+  z-index: 1;
+  width: clamp(96px, 13vw, 176px);
+}
+.hero__pol.is-lifted { z-index: 6; }
+.hero__float { will-change: transform; }
+.hero__polaroid {
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  -webkit-touch-callout: none;
+}
+.hero__polaroid .polaroid__caption { font-size: clamp(0.95rem, 1.5vw, 1.25rem); min-height: 2.3em; }
+.hero__pol.is-lifted .hero__polaroid { box-shadow: var(--shadow-lift); }
+.hero__polaroid .tape { height: clamp(16px, 2vw, 22px); top: clamp(-10px, -1vw, -8px); }
+
+.hero__pol--1 { left: 3%;  top: 0; }
+.hero__pol--2 { left: 15%; top: 42%; }
+.hero__pol--3 { right: 3%; top: 3%; }
+.hero__pol--4 { right: 14%; top: 45%; }
+
+.hero__sticker { z-index: 5; }
+.hero__sticker--1 { left: 19%; top: -6%; }
+.hero__sticker--2 { left: 1%;  top: 70%; }
+.hero__sticker--3 { right: 1%; top: 40%; }
+.hero__sticker--4 { right: 26%; top: -4%; }
+
+/* ── player + hint ── */
+.hero__player { position: relative; z-index: 4; width: 100%; display: flex; justify-content: center; }
+.hero__hint {
+  margin-top: clamp(14px, 3vh, 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: clamp(1.25rem, 3.4vw, 1.55rem);
+  color: var(--plum);
+  text-decoration: none;
+  opacity: 0.9;
+}
+.hero__hint:hover { color: var(--rose); }
+.hero__arrow { display: inline-block; font-family: var(--font-sans); font-size: 0.85em; }
+
+/* ── mobile: tuck the polaroids around the cake ── */
+@media (max-width: 720px) {
+  .hero__stage { height: clamp(270px, 84vw, 360px); }
+  .hero__cake { width: clamp(170px, 54vw, 240px); }
+  .hero__pol { width: clamp(80px, 25vw, 124px); }
+  .hero__polaroid .polaroid__caption { font-size: clamp(0.8rem, 3.2vw, 1rem); min-height: 2em; padding: 0.45em 0.2em 0.55em; }
+  .hero__pol--1 { left: -1%; top: 0; }
+  .hero__pol--2 { left: 1%;  top: auto; bottom: 0; }
+  .hero__pol--3 { right: -1%; top: 5%; }
+  .hero__pol--4 { right: 1%;  top: auto; bottom: 3%; }
+
+  .hero__sticker--1 { left: 24%; top: -7%; }
+  .hero__sticker--2 { left: 24%; top: auto; bottom: -5%; }
+  .hero__sticker--3 { right: -2%; top: 52%; scale: 0.85; } /* clear of the candles */
+  .hero__sticker--4 { right: 26%; top: -5%; }
+}
+
+@media (max-width: 360px) {
+  .hero__pol { width: 76px; }
+}
+
+/* Short landscape screens: keep the cake + player on one screen */
+@media (max-height: 620px) and (min-width: 721px) {
+  .hero__stage { height: clamp(240px, 46vh, 340px); }
+  .hero__pol { width: clamp(90px, 10vw, 140px); }
+}
+
+/* Inside the hero, the cake fills the box the hero gives it */
+.hero__cake > .cake { width: 100%; }

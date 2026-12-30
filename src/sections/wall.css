@@ -1,0 +1,128 @@
+/* ───────────── 01 / Birthday memories — photo wall ───────────── */
+.section--wall,
+.wall {
+  background: var(--pink-soft);
+}
+
+.wall__pile {
+  --cw: min(42vw, 172px);           /* card width */
+  --ch: calc(var(--cw) * 1.07 + 46px); /* approx. polaroid height (photo + caption) */
+  position: relative;
+  z-index: 1;
+  isolation: isolate;               /* keep card z-indices local */
+  width: min(100%, 900px);
+  height: clamp(560px, 168vw, 680px);
+  margin: 0 auto;
+}
+
+/* Hidden message, centred under the pile */
+.wall__message {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: min(92%, 640px);
+  translate: -50% -50%;
+  text-align: center;
+  color: var(--rose);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 7.4vw, 3.4rem);
+  line-height: 1.08;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  text-wrap: balance;
+}
+.wall__line + .wall__line { margin-top: 0.18em; }
+.wall__w { display: inline-block; }
+.wall__wi { display: inline-block; opacity: 0; will-change: transform, opacity; }
+
+/* Cards: centre positioned from --px/--py (0..1) inside the free travel area.
+   The draggable owns `transform`; centring uses the independent `translate` property. */
+.wall__card {
+  --px: 0.5;
+  --py: 0.5;
+  position: absolute;
+  width: var(--cw);
+  left: calc(var(--cw) / 2 + (100% - var(--cw)) * var(--px));
+  top: calc(var(--ch) / 2 + (100% - var(--ch)) * var(--py));
+  translate: -50% -50%;
+  touch-action: none;   /* only the cards capture touch; empty pile space still scrolls */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+.wall__card:focus-visible .polaroid { outline: 3px solid var(--rose); outline-offset: 4px; }
+
+.wall__lift { position: relative; will-change: transform; }
+.wall__lift .polaroid { box-shadow: var(--shadow-polaroid); }
+/* Lift shadow: a pre-rendered layer we only fade (opacity), never re-paint per frame */
+.wall__lift::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.wall__card.is-grabbed .wall__lift::after { opacity: 1; }
+.wall__card .tape { width: 42%; }
+
+/* Progress + completion */
+.wall__status {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(18px, 3vw, 28px);
+  display: grid;
+  justify-items: center;
+  min-height: 92px;
+  text-align: center;
+}
+.wall__progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0.8;
+}
+.wall__progress[hidden], .wall__done[hidden] { display: none; }
+.wall__dots { display: inline-flex; gap: 5px; }
+.wall__dots i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--rose);
+  opacity: 0.22;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.wall__dots i.is-on { opacity: 0.9; transform: scale(1.15); }
+.wall__done { display: grid; justify-items: center; gap: 2px; }
+.wall__done-text { font-size: clamp(1.6rem, 5vw, 2.2rem); color: var(--rose); font-weight: 600; }
+.wall__shuffle { min-height: 44px; min-width: 44px; padding: 10px 14px; color: var(--plum); }
+
+/* Stickers — mobile: top-right corner + bottom-left (in the section padding) */
+.wall__sticker--note { top: clamp(14px, 4vw, 40px); right: clamp(10px, 4vw, 40px); }
+.wall__sticker--bubble { bottom: clamp(14px, 3vw, 28px); left: clamp(10px, 4vw, 40px); }
+
+@media (max-width: 360px) {
+  .wall__sticker { scale: 0.8; }
+  .wall__sticker--note { top: 8px; right: 6px; }
+}
+
+@media (min-width: 721px) {
+  .wall__pile {
+    --cw: clamp(160px, 21vw, 210px);
+    --ch: calc(var(--cw) * 1.07 + 56px);
+    height: clamp(640px, 72vw, 760px); /* room for cards above + below the message */
+  }
+  .wall__message { font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
+}
+
+@media (min-width: 1200px) {
+  .wall__sticker--note { top: 13%; right: max(4%, calc(50% - 600px)); }
+  .wall__sticker--bubble { bottom: auto; top: 54%; left: max(4%, calc(50% - 620px)); }
+}

@@ -1,0 +1,240 @@
+/* ───────────── Design tokens (sampled from the Framer template) ───────────── */
+:root {
+  --plum: #693649;        /* primary text */
+  --plum-deep: #633347;
+  --rose: #91445e;        /* accent text */
+  --pink: #e9c6d2;        /* buttons, card backs */
+  --pink-soft: #efd9dc;   /* section bg (wall) */
+  --cream: #f7f0e5;       /* page bg */
+  --beige: #efe9de;       /* section bg (letter) */
+  --paper: #fffdf8;       /* polaroid paper */
+  --night: #251d2b;       /* finale bg */
+  --night-2: #2f2536;
+  --light: #fff1dc;       /* text on dark */
+  --muted: #ad919f;
+  --tape: rgba(216, 197, 166, 0.67);
+  --pin: #bd9a76;
+  --sage: #c9dccb;
+  --butter: #f6d58b;
+
+  --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-script: 'Caveat', 'Bradley Hand', cursive;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+
+  --shadow-polaroid: 0 1px 2px rgb(60 30 40 / 0.08), 0 10px 28px -8px rgb(60 30 40 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(60 30 40 / 0.1), 0 26px 50px -12px rgb(60 30 40 / 0.4);
+  --radius: 14px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --maxw: 1200px;
+
+  color-scheme: light;
+}
+
+/* ───────────── Reset ───────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--plum);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+body.is-locked { overflow: hidden; height: 100dvh; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ───────────── Typography ───────────── */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0.85;
+}
+.title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 7vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--plum);
+  text-wrap: balance;
+}
+.script { font-family: var(--font-script); font-weight: 500; }
+.hint { font-size: clamp(1.25rem, 3.4vw, 1.6rem); color: var(--plum); opacity: 0.9; }
+
+/* ───────────── Layout ───────────── */
+.section {
+  position: relative;
+  padding: clamp(72px, 12vw, 140px) var(--gutter);
+  overflow: clip;
+}
+.section-head { text-align: center; display: grid; gap: 14px; justify-items: center; margin-bottom: clamp(32px, 6vw, 64px); position: relative; z-index: 2; }
+.section-head--dark .title { color: var(--light); }
+.section-head--dark .kicker { color: var(--pink); }
+.section-head--dark .hint { color: var(--pink); }
+
+/* ───────────── Photo + polaroid ───────────── */
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f3e3e6, #e8d6c4);
+}
+.photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.6s ease;
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+.photo--loaded img { opacity: 1; }
+.photo--placeholder {
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.55), transparent 55%),
+    linear-gradient(140deg, #f2d6dd 0%, #e9cfc0 55%, #d9c6dd 100%);
+  display: grid; place-items: center;
+}
+.photo--placeholder::after {
+  content: '📷  ' attr(data-label);
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 2.6vw, 13px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0.75;
+  text-align: center;
+  padding: 8px;
+}
+
+.polaroid {
+  --tilt: 0deg;
+  position: relative;
+  margin: 0;
+  background: var(--paper);
+  padding: 7% 7% 0;
+  box-shadow: var(--shadow-polaroid);
+  rotate: var(--tilt);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.polaroid__caption {
+  font-family: var(--font-script);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  line-height: 1.1;
+  color: var(--plum);
+  text-align: center;
+  padding: 0.6em 0.3em 0.8em;
+  min-height: 2.6em;
+  display: grid; place-items: center;
+  text-wrap: balance;
+}
+.tape {
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 38%; height: 24px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: var(--tape);
+  backdrop-filter: blur(1px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ───────────── Stickers ───────────── */
+.sticker {
+  --rot: -8deg;
+  position: absolute;
+  z-index: 3;
+  border: 0;
+  padding: 0;
+  background: none;
+  rotate: var(--rot);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgb(60 30 40 / 0.18));
+}
+.sticker span { display: grid; place-items: center; text-align: center; }
+.sticker--burst span {
+  width: clamp(64px, 12vw, 92px); aspect-ratio: 1;
+  background: #f0a9bf; color: var(--plum-deep);
+  font-size: clamp(9px, 1.7vw, 12px); padding: 14px;
+  clip-path: polygon(50% 0%, 61% 12%, 77% 6%, 80% 22%, 96% 24%, 90% 39%, 100% 50%, 90% 61%, 96% 76%, 80% 78%, 77% 94%, 61% 88%, 50% 100%, 39% 88%, 23% 94%, 20% 78%, 4% 76%, 10% 61%, 0% 50%, 10% 39%, 4% 24%, 20% 22%, 23% 6%, 39% 12%);
+}
+.sticker--bubble span {
+  background: var(--sage); color: #3d5a44;
+  font-size: clamp(11px, 2vw, 15px);
+  padding: 14px 16px; border-radius: 16px;
+  border: 2px solid #fff;
+  position: relative;
+}
+.sticker--bubble span::after {
+  content: ''; position: absolute; bottom: -10px; left: 22px;
+  border: 6px solid transparent; border-top-color: var(--sage); border-left-color: var(--sage);
+}
+.sticker--ticket span {
+  background: var(--butter); color: #6b4a1f;
+  font-size: clamp(9px, 1.6vw, 11px);
+  padding: 12px 16px; border: 1.5px dashed #b48a3f; outline: 3px solid var(--butter);
+  max-width: 120px;
+}
+.sticker--note span {
+  background: #f7e7a1; color: #6b5420;
+  font-family: var(--font-script); font-size: clamp(14px, 2.6vw, 18px); text-transform: none; font-weight: 600;
+  width: clamp(70px, 12vw, 96px); aspect-ratio: 1; padding: 10px;
+}
+
+/* ───────────── Buttons ───────────── */
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  background: var(--pink);
+  color: var(--plum-deep);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: 0 6px 18px -6px rgb(233 198 210 / 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 48px;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.97); }
+.link-btn {
+  background: none; border: 0; padding: 6px; font-size: 0.85rem;
+  text-decoration: underline; text-underline-offset: 3px; color: inherit; opacity: 0.85;
+}
+
+/* ───────────── FX layer (confetti / pops) ───────────── */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.confetti { position: absolute; display: block; background: var(--c); opacity: 0; will-change: transform; }
+.confetti--circle { border-radius: 50%; }
+.confetti--heart {
+  background: none;
+  width: 12px; height: 12px;
+}
+.confetti--heart::before {
+  content: '♥'; color: var(--c); font-size: 14px; line-height: 1; position: absolute; inset: -2px 0 0 0; font-style: normal;
+}
+.pop { position: absolute; font-size: 22px; translate: -50% -50%; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
